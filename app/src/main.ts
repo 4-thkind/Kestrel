@@ -1,6 +1,7 @@
 import "./style.css";
 import "./civic/civic.css";
 import "./screens.css";
+import { initMobileLink } from "./mobile.ts";
 import { voice } from "./alerts.ts";
 import { Dashcam } from "./dashcam.ts";
 import { Detector } from "./detector.ts";
@@ -1022,6 +1023,7 @@ function ensureDetector(): Promise<void> {
 
 // -------------------------------------------------------------------- boot
 async function boot(): Promise<void> {
+  initMobileLink();
   applySettings();
   bindSettings();
 
