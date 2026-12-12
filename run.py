@@ -103,13 +103,15 @@ def start_tunnel(port: int, procs: list) -> str | None:
         say("cloudflared not found - install it for the HTTPS phone link: winget install Cloudflare.cloudflared")
         return None
     say("opening HTTPS tunnel")
-    proc = subprocess.Popen([exe, "tunnel", "--no-autoupdate", "--url", f"http://127.0.0.1:{port}"],
+    # QUIC repeatedly times out on mobile/Wi-Fi networks; use TCP for the phone link.
+    proc = subprocess.Popen([exe, "tunnel", "--no-autoupdate", "--protocol", "http2", "--url", f"http://127.0.0.1:{port}"],
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace")
     procs.append(proc)
     found: list[str] = []
 
     def read() -> None:  # keep draining the pipe for the tunnel's whole life
         for line in proc.stdout:
+            say("cloudflared: " + line.rstrip())
             m = re.search(r"https://[a-z0-9-]+\.trycloudflare\.com", line)
             if m and not found:
                 found.append(m.group(0))
@@ -118,18 +120,13 @@ def start_tunnel(port: int, procs: list) -> str | None:
     end = time.time() + 40
     while not found and time.time() < end and proc.poll() is None:
         time.sleep(0.3)
-    if not found:
-        say("tunnel did not come up")
+    if not found or proc.poll() is not None or not wait_http(found[0] + "/v1/status", 90) or proc.poll() is not None:
+        say("tunnel did not become reachable - see the Cloudflare errors above")
+        if proc.poll() is None:
+            proc.terminate()
         return None
+    say("phone link is live - scan the QR")
     return found[0]
-
-
-def check_tunnel(url: str) -> None:
-    # a fresh quick tunnel can take a while before its DNS name resolves; checked after the QR is shown
-    if wait_http(url + "/v1/status", 90):
-        say("phone link is live - scan the QR")
-    else:
-        say("tunnel URL is not answering from this laptop yet - if the phone cannot open it, wait a minute and rescan")
 
 
 def show_qr(url: str) -> None:
@@ -163,12 +160,10 @@ def main() -> None:
 
         url = None if args.no_tunnel else start_tunnel(port, procs)
         if not url:
-            url = f"http://{lan_ip()}:{port}/"
             if not args.no_tunnel:
-                say("falling back to the LAN link (same Wi-Fi; restart with --no-tunnel so the phone can reach it)")
+                sys.exit("[run] no working phone link; fix the Cloudflare error above or restart with --no-tunnel for LAN access")
+            url = f"http://{lan_ip()}:{port}/"
             say("plain http: maps and reports work on the phone, the camera does not")
-        else:
-            threading.Thread(target=check_tunnel, args=(url,), daemon=True).start()
         show_qr(url)
         say("running - press Ctrl+C to stop")
         while all(p.poll() is None for p in procs[:1]):
