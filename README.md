@@ -22,7 +22,7 @@ Every citizen becomes a sensor, every phone a road scanner. Kestrel turns scatte
 
 ---
 
-**Status legend used in this README:** ✅ working and tested in this repo · 🧭 planned after the hackathon
+**Status legend used in this README:**  working and tested in this repo ·  planned after the hackathon
 
 ---
 
