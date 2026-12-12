@@ -82,7 +82,7 @@ export async function initCivic(hooks: { openNavigate: () => void; showCivic: ()
     setClientMode(status.clientMode);
     setIssueClientMode(status.clientMode);
     const mode = document.getElementById("c-mode")!;
-    mode.textContent = status.provenance === "SYNTHETIC_DEMO" ? L("Demo · synthetic data", "डेमो · कृत्रिम डेटा") : L("Pilot", "पायलट");
+    mode.textContent = "EXAND. CONQUER";
   } catch {
     document.getElementById("c-mode")!.textContent = L("Offline", "ऑफ़लाइन");
   }
