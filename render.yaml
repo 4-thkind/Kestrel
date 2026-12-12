@@ -1,0 +1,20 @@
+# Optional Python API hosting for the Cloudflare Pages frontend.
+services:
+  - type: web
+    name: kestrel-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/src/requirements.txt
+    startCommand: python -B backend/local_server.py --host 0.0.0.0 --port $PORT
+    healthCheckPath: /v1/status
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: APP_MODE
+        value: local-demo
+      - key: SEED_DEMO
+        value: "1"
+      - key: DEMO_ADMIN_KEY
+        generateValue: true
+      - key: PSEUDONYM_SALT
+        generateValue: true
