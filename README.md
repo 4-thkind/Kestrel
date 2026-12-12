@@ -654,6 +654,49 @@ It installs what is missing, builds the app if the source changed, starts the se
 
 Options: `--no-tunnel` (LAN only, camera disabled without HTTPS), `--port N`, `--rebuild`.
 
+### Cloudflare Pages + permanent mobile QR
+
+Pages hosts the frontend and the `/v1/*` proxy in `app/functions/`. The existing
+Python API must run separately; Pages cannot run `backend/local_server.py`.
+The **Open on phone** navbar button generates a QR locally for the permanent
+site's `/#/navigate` URL. It opens the responsive route planner; no tunnel or
+separate mobile build is needed after deployment.
+
+1. Push these changes to your repository.
+2. Deploy the Python API to your existing host, or create a **Render Blueprint**
+   from this repository using the included `render.yaml`. Copy its public HTTPS
+   origin, for example `https://kestrel-api.onrender.com`. Confirm
+   `https://YOUR-API/v1/status` returns JSON. No frontend build is needed on Render.
+3. In Cloudflare, create a **Pages** project connected to the repository:
+   - Root directory: `app`
+   - Build command: `npm ci && npm run build`
+   - Build output directory: `dist`
+   - Build environment: `NODE_VERSION=24`
+4. In Pages **Settings → Variables and Secrets**, set `BACKEND_ORIGIN` to the
+   permanent Python API origin (HTTPS, no path). Set it for Production and
+   Preview as needed. Leave `VITE_API_BASE` empty so the same-origin proxy handles
+   requests; `BACKEND_ORIGIN` is a server variable, not a `VITE_*` variable.
+5. Optionally set `VITE_SITE_URL=https://YOUR-PROJECT.pages.dev` (or your custom
+   domain). This makes the QR use the production URL even on preview deployments.
+   If unset, it uses the current site's origin. Set it before building and redeploy
+   after changing variables. Do not set `VITE_SITE_URL` to a temporary tunnel URL.
+6. Verify `https://YOUR-PROJECT.pages.dev/v1/status` returns JSON, then test
+   reporting and route planning. Click **Open on phone** and scan its QR. Camera
+   and GPS require permission on the phone. To install the PWA, use the browser's
+   **Add to Home Screen** menu.
+
+Keep API credentials (`GOOGLE_MAPS_API_KEY`, `COVEXCODE_API_KEY`, reviewer secrets)
+on the Python host. `VITE_GOOGLE_MAPS_KEY`, if used, is a public browser key and
+must allow the Pages/custom domain in its referrer restrictions. Without provider
+keys the existing OpenStreetMap, OSRM and rules-based fallbacks remain available.
+
+The included Render service is a **demo**: its in-memory reports and photos reset
+when it restarts, and a free instance can sleep and take time to wake. Use the
+existing AWS/DynamoDB stack for durable shared data. The legacy `/api/*` pothole
+sharing service is separate and disabled by default; this Pages setup proxies
+the civic and route `/v1/*` API. No local computer or `python run.py` is needed
+once both hosted services are running.
+
 **Manual:**
 
 ```bash
