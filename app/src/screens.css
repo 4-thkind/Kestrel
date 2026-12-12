@@ -1,3 +1,19 @@
+.mobile-open { display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex-shrink: 0; min-height: 40px; padding: 0 13px; border: 1px solid #043222; border-radius: 9px; background: #043222; color: #fff; font: 650 12px var(--k-font); cursor: pointer; }
+.mobile-open:hover { background: #0b4b37; }
+.mobile-dialog { position: fixed; inset: 0; width: min(400px, calc(100vw - 48px)); max-height: calc(100dvh - 48px); overflow: auto; box-sizing: border-box; padding: 34px 28px 26px; border: 1px solid #dedecf; border-radius: 22px; background: #fffaf2; color: #043222; text-align: center; font: 14px/1.6 var(--k-font); box-shadow: 0 24px 80px #001e1c40; }
+.mobile-dialog::backdrop { background: #001e1c99; backdrop-filter: blur(5px); }
+.mobile-close { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #043222; font-size: 26px; cursor: pointer; }
+.mobile-eyebrow { color: #0b7b7a; font-size: 10px; font-weight: 750; letter-spacing: .16em; }
+.mobile-dialog h2 { margin: 14px 0; font: 400 31px/1.15 Georgia, serif; letter-spacing: -.04em; }
+.mobile-dialog p { color: #596959; margin: 0; }
+.mobile-qr { width: min(232px, 100%); margin: 22px auto 12px; padding: 6px; background: white; border: 1px solid #e4e7df; border-radius: 14px; box-sizing: border-box; }
+.mobile-qr svg { display: block; width: 100%; height: auto; }
+.mobile-site-url { display: block; overflow-wrap: anywhere; font-size: 12px; }
+.mobile-app-link { display: block; margin: 18px 0 14px; padding: 12px; background: #043222; color: white; border-radius: 10px; text-decoration: none; font-weight: 650; }
+.mobile-dialog .mobile-note { font-size: 11px; }
+.mobile-dialog .mobile-note + .mobile-note { margin-top: 12px; color: #925f10; }
+@media (max-width: 480px) { .mobile-open { padding: 0 10px; } .mobile-open svg { display: none; } }
+
 /* Shared finishing layer for civic pages, dialogs, settings, and ride surfaces.
    Evergreen Shadow #043222 / Almond Cream #F6E9D9. */
 :root { --ui-green: #043222; --ui-cream: #f6e9d9; --ui-paper: #fffaf2; --ui-sage: #e5eadf; --ui-border: #dedecf; --ui-muted: #596959; }
