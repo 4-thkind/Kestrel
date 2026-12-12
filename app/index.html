@@ -22,8 +22,12 @@
           <img src="/icons/logo-mark.png" alt="" width="34" height="34" />
           <span><b>Kestrel</b><small>Eyes on every street</small></span>
         </a>
-        <span id="c-mode" class="c-chip">…</span>
+        <span id="c-mode" class="c-chip">EXAND. CONQUER</span>
         <span id="c-pending" class="c-chip warn" hidden></span>
+        <button class="mobile-open" type="button" data-open-mobile aria-haspopup="dialog" aria-controls="mobile-dialog">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4M11 19h2"/></svg>
+          <span>Open on phone</span>
+        </button>
         <button id="c-lang" class="c-lang" type="button" aria-label="Change language">हिं</button>
       </header>
       <main class="c-main">
@@ -52,6 +56,7 @@
           <span id="demo-clock" class="chip"></span>
         </div>
         <div class="top-actions">
+          <button class="tb-btn" type="button" data-open-mobile aria-haspopup="dialog" aria-controls="mobile-dialog">Open on phone</button>
           <div class="mode-pill" role="group" aria-label="Ride mode" data-i18n-aria="p_ride_mode">
             <button id="mode-camera" type="button" aria-pressed="true" title="Phone on the handlebar: camera watches the road" data-i18n="modeCamera">Camera</button>
             <button id="mode-pocket" type="button" aria-pressed="false" title="Phone in your pocket: camera off, voice guidance and flood-zone warnings" data-i18n="modePocket">Pocket</button>
@@ -403,5 +408,16 @@
     </section>
 
     <script type="module" src="/src/main.ts"></script>
+    <dialog id="mobile-dialog" class="mobile-dialog" aria-labelledby="mobile-title" aria-describedby="mobile-description">
+      <button id="mobile-close" class="mobile-close" type="button" aria-label="Close mobile app QR">&#215;</button>
+      <span class="mobile-eyebrow">KESTREL ON THE GO</span>
+      <h2 id="mobile-title">Better streets.<br />Right in your pocket.</h2>
+      <p id="mobile-description">Scan to open the mobile app. Plan a safer ride, spot hazards and report issues from your phone.</p>
+      <div id="mobile-qr" class="mobile-qr" role="img" aria-label="QR code to open Kestrel on your phone"></div>
+      <b id="mobile-site-url" class="mobile-site-url"></b>
+      <a id="mobile-app-link" class="mobile-app-link" href="#/navigate">Open mobile app &#8599;</a>
+      <p class="mobile-note">No download needed. Add Kestrel to your home screen from your phone's browser.</p>
+      <p id="mobile-local-note" class="mobile-note" hidden>This is a localhost link. For phone scanning, use the deployed HTTPS site or the terminal tunnel QR.</p>
+    </dialog>
   </body>
 </html>
